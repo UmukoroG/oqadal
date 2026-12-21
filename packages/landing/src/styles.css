@@ -20,7 +20,8 @@
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-body { margin: 0; font-family: var(--sans); color: var(--ink); background: var(--paper); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+body { margin: 0; font-family: var(--sans); color: var(--ink); background: var(--paper); line-height: 1.6; -webkit-font-smoothing: antialiased; min-height: 100vh; display: flex; flex-direction: column; }
+main { flex: 1; }
 img, svg { display: block; }
 [class*="grid"] > *, .hero .wrap > *, .industry-panel > *, .security .wrap > * { min-width: 0; }
 body { overflow-x: hidden; }

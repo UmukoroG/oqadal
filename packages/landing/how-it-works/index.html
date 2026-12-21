@@ -100,6 +100,62 @@
     </div>
   </section>
 
+  <section id="roi">
+    <div class="wrap">
+      <div class="roi">
+        <div>
+          <span class="eyebrow">ROI estimate</span>
+          <h2>How many contacts could you deflect?</h2>
+          <p class="lede" style="margin-bottom: 32px;">A routine contact often costs several dollars to handle by phone or email. Oqadal only charges for conversations it resolves without a human. Move the sliders to match your support desk.</p>
+          <div class="field"><label for="vol">Support contacts per month <output id="volOut"></output></label><input type="range" id="vol" min="500" max="50000" step="500" value="6000" /></div>
+          <div class="field"><label for="routine">Share that are routine account lookups <output id="routineOut"></output></label><input type="range" id="routine" min="10" max="80" step="5" value="30" /></div>
+          <div class="field"><label for="cost">Cost per contact (CAD) <output id="costOut"></output></label><input type="range" id="cost" min="2" max="25" step="0.5" value="6" /></div>
+          <div class="field"><label for="res">Resolution rate <output id="resOut"></output></label><input type="range" id="res" min="20" max="80" step="5" value="50" /></div>
+        </div>
+        <div class="roi-out" aria-live="polite">
+          <div>
+            <div class="fine" style="margin-bottom: 8px;">Estimated net saving per month, after Oqadal fees</div>
+            <div class="big" id="net">$0</div>
+          </div>
+          <div class="roi-row"><span>Conversations resolved by Oqadal</span><b id="resolved">0</b></div>
+          <div class="roi-row"><span>Support cost avoided</span><b id="saved">$0</b></div>
+          <div class="roi-row"><span>Usage fee (at $0.50 per resolution)</span><b id="fee">$0</b></div>
+          <div class="roi-row"><span>Suggested plan</span><b id="plan">Starter</b></div>
+          <p class="fine">This is an illustrative estimate, not a quote. The plan suggestion assumes about one active customer per routine contact. Resolution means the conversation ended without a handoff and the customer didn't contact support again within 48 hours.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how-we-count">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">How we count</span>
+        <h2>You only pay when it actually helped.</h2>
+      </div>
+      <div class="guard-grid">
+        <div class="guard reveal"><h3>What "resolved" means</h3><p>The conversation ended without a handoff to a human, and the customer didn't contact support again within 48 hours.</p></div>
+        <div class="guard reveal"><h3>Savings in your console</h3><p>Resolved conversations multiplied by your own cost per contact, shown live in the admin console.</p></div>
+        <div class="guard reveal"><h3>Priced below a ticket</h3><p>A routine contact often costs several dollars to handle by phone or email. A resolution costs $0.25 to $0.75, so the return is easy to see.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" id="standards">
+    <div class="wrap">
+      <div class="section-head center">
+        <span class="eyebrow">The bar we hold ourselves to</span>
+        <h2>What we measure and report.</h2>
+      </div>
+      <div class="bars">
+        <div class="bar reveal"><div class="v">0</div><div class="l">Data isolation incidents. Always.</div></div>
+        <div class="bar reveal"><div class="v">98%+</div><div class="l">Target accuracy on numeric answers, checked against source data</div></div>
+        <div class="bar reveal"><div class="v">&lt; 4s</div><div class="l">Target time to first answer for read questions</div></div>
+        <div class="bar reveal"><div class="v">&lt; 1 wk</div><div class="l">Target time from sign-up to live with a pre-built connector</div></div>
+      </div>
+    </div>
+  </section>
+
 <!--#cta-->
 </main>
 
