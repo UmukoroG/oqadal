@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact | Oqadal</title>
+  <meta name="description" content="Get in touch with the Oqadal team about design-partner pilots, partnerships, security reviews or press." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230B4F43'/%3E%3Ccircle cx='15' cy='15' r='7' fill='none' stroke='%23F2B544' stroke-width='3'/%3E%3Cpath d='M19 19l5 5' stroke='%23F2B544' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/src/styles.css" />
+</head>
+<body>
+<!--#nav-->
+
+<main>
+  <section class="page-hero">
+    <div class="wrap">
+      <div class="crumbs"><a href="/">Home</a> / Contact</div>
+      <h1>Talk to the Oqadal team.</h1>
+      <p class="lede">Oqadal isn’t open for sign-ups yet. If you’d like to be a design partner, run a security review, partner with us or just ask a question, send us a note.</p>
+    </div>
+  </section>
+
+  <section id="contact-form">
+    <div class="wrap contact-grid">
+      <form class="contact-form" id="contactForm" novalidate>
+        <div class="form-row">
+          <label class="form-field">
+            <span>Full name</span>
+            <input name="name" autocomplete="name" required />
+          </label>
+          <label class="form-field">
+            <span>Work email</span>
+            <input name="email" type="email" autocomplete="email" required />
+          </label>
+        </div>
+        <div class="form-row">
+          <label class="form-field">
+            <span>Company</span>
+            <input name="company" autocomplete="organization" required />
+          </label>
+          <label class="form-field">
+            <span>Your role <em>(optional)</em></span>
+            <input name="role" autocomplete="organization-title" placeholder="e.g. Head of Support" />
+          </label>
+        </div>
+        <fieldset class="form-field">
+          <legend>What’s this about?</legend>
+          <div class="topic-chips">
+            <label><input type="radio" name="topic" value="Design-partner pilot" checked /><span>Design-partner pilot</span></label>
+            <label><input type="radio" name="topic" value="Security or compliance review" /><span>Security review</span></label>
+            <label><input type="radio" name="topic" value="Partnership or reseller" /><span>Partnership</span></label>
+            <label><input type="radio" name="topic" value="Press" /><span>Press</span></label>
+            <label><input type="radio" name="topic" value="Something else" /><span>Something else</span></label>
+          </div>
+        </fieldset>
+        <div class="form-row">
+          <label class="form-field">
+            <span>Platform your data is on <em>(optional)</em></span>
+            <select name="platform">
+              <option value="">Choose one</option>
+              <option>Shopify</option>
+              <option>Stripe</option>
+              <option>Postgres or MySQL</option>
+              <option>Our own API</option>
+              <option>Other</option>
+            </select>
+          </label>
+          <label class="form-field">
+            <span>Customers with logins <em>(optional)</em></span>
+            <select name="size">
+              <option value="">Choose one</option>
+              <option>Under 5,000</option>
+              <option>5,000 – 50,000</option>
+              <option>50,000 – 200,000</option>
+              <option>Over 200,000</option>
+            </select>
+          </label>
+        </div>
+        <label class="form-field">
+          <span>Message</span>
+          <textarea name="message" rows="5" required placeholder="What would you like your customers to be able to ask?"></textarea>
+        </label>
+        <p class="form-error" id="contactError" role="alert" hidden>Please fill in your name, a valid work email, your company and a message.</p>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Send message
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <span class="form-note">This opens your email app with your message ready to send.</span>
+        </div>
+        <p class="form-sent" id="contactSent" role="status" hidden>Your email app should have opened. If it didn’t, write to us at <a class="contact-email-link" href="#"></a>.</p>
+      </form>
+
+      <aside class="contact-side">
+        <div class="side-card">
+          <h3>Email us directly</h3>
+          <p><a class="contact-email-link" href="#"></a></p>
+        </div>
+        <div class="side-card">
+          <h3>Design-partner pilots</h3>
+          <p>We’re working with a small group of e-commerce, subscription and SaaS businesses on Shopify, Stripe or Postgres before launch. Pilots include hands-on setup with our team.</p>
+        </div>
+        <div class="side-card">
+          <h3>Security reviews</h3>
+          <p>Need our data-handling and isolation details for a vendor review? Choose “Security review” and we’ll send what your team needs.</p>
+        </div>
+        <p class="side-legal">Oqadal is a product of Prairiestack. We only use what you send to reply to you.</p>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<!--#footer-->
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

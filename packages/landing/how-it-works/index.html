@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How it works | Oqadal</title>
+  <meta name="description" content="How Oqadal answers account questions: exact figures from the customer's own records, quoted documents, live status, and actions only after confirmation." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230B4F43'/%3E%3Ccircle cx='15' cy='15' r='7' fill='none' stroke='%23F2B544' stroke-width='3'/%3E%3Cpath d='M19 19l5 5' stroke='%23F2B544' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/src/styles.css" />
+</head>
+<body>
+<!--#nav-->
+
+<main>
+  <section class="page-hero">
+    <div class="wrap">
+      <div class="crumbs"><a href="/">Home</a> / How it works</div>
+      <h1>Exact answers. No guessing.</h1>
+      <p class="lede">Oqadal connects securely to the systems you already use. Customers get exact figures, the real wording of their documents and live status, never a guess.</p>
+      <div class="hero-ctas"><a data-launch href="/contact/" class="btn btn-primary">Book a demo</a><a href="/pricing/" class="btn btn-ghost">See pricing</a></div>
+    </div>
+  </section>
+
+  <section class="alt" id="how">
+    <div class="wrap">
+      <div class="ways">
+        <div class="way reveal">
+          <h3>Exact numbers and totals</h3>
+          <div class="for">Spending, orders, invoices, usage</div>
+          <p>Totals, counts and comparisons are calculated precisely from the customer's own records. The AI never estimates a figure.</p>
+          <div class="why"><b>Why it matters:</b> every number can be traced back to the records behind it.</div>
+        </div>
+        <div class="way reveal">
+          <h3>Their documents, quoted</h3>
+          <div class="for">Policies, contracts, terms, statements</div>
+          <p>Questions about coverage, terms or conditions are answered by quoting the customer's own documents, with a link to the source.</p>
+          <div class="why"><b>Why it matters:</b> customers can check the exact wording instead of trusting a paraphrase.</div>
+        </div>
+        <div class="way reveal">
+          <h3>Live status and actions</h3>
+          <div class="for">Order tracking, claims, payment changes</div>
+          <p>Status comes straight from your live systems. Changes only happen after the customer confirms, or after a human approves.</p>
+          <div class="why"><b>Why it matters:</b> real-time answers, and nothing changes until someone has said yes.</div>
+        </div>
+      </div>
+
+      <div class="lifecycle">
+        <div class="step reveal"><h3>Signed identity</h3><p>Your backend passes a short-lived signed token. The gateway fixes who the customer is for the whole session.</p></div>
+        <div class="step reveal"><h3>Plan</h3><p>The agent works out which data it needs from the systems you've connected.</p></div>
+        <div class="step reveal"><h3>Fetch and compute</h3><p>Only that customer's records are used, and every figure is calculated exactly.</p></div>
+        <div class="step reveal"><h3>Answer with sources</h3><p>Guardrails check the draft against your rules. The answer goes out with sources, and everything is logged.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="actions">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Actions with confirmation</span>
+        <h2>It can do things, but only with a yes.</h2>
+        <p class="lede">You decide which actions are enabled and how much risk each carries. High-risk changes are never made by the agent alone.</p>
+      </div>
+      <div class="ladder">
+        <div class="rung r1 reveal"><div class="lvl">Read</div><h3>Look it up</h3><div class="ex">Balance, order status, download a document</div><div class="rule">Automatic, within scope</div></div>
+        <div class="rung r2 reveal"><div class="lvl">Low-risk write</div><h3>Small changes</h3><div class="ex">Update communication preferences, set an alert</div><div class="rule">Customer confirms in chat</div></div>
+        <div class="rung r3 reveal"><div class="lvl">Medium-risk write</div><h3>Account changes</h3><div class="ex">Change payment date, cancel an order, update address</div><div class="rule">Confirm, with optional one-time code</div></div>
+        <div class="rung r4 reveal"><div class="lvl">High-risk write</div><h3>Sensitive moves</h3><div class="ex">Refunds over a limit, account closure, payee changes</div><div class="rule">Sent to a human for approval</div></div>
+      </div>
+
+      <div class="principles">
+        <div class="principle reveal"><h3>Answer first</h3><p>Lead with the number or status, then the detail.</p></div>
+        <div class="principle reveal"><h3>Show the working</h3><p>Link to the underlying records so customers can verify.</p></div>
+        <div class="principle reveal"><h3>Never guess</h3><p>If data is missing or ambiguous, say so and ask.</p></div>
+        <div class="principle reveal"><h3>Confirm changes</h3><p>A clear summary and an explicit yes, every time.</p></div>
+        <div class="principle reveal"><h3>Human, one tap away</h3><p>Handoff carries the full context to your helpdesk.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" id="console">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Admin console</span>
+        <h2>Full control, without writing code.</h2>
+        <p class="lede">Connect systems, set rules, review every conversation and see what it's saving you, all from one console.</p>
+      </div>
+      <div class="console-grid">
+        <div class="feat"><h3>Connections</h3><p>Add, test and monitor data sources. See sync status and errors.</p></div>
+        <div class="feat"><h3>Data dictionary</h3><p>Name tables, fields and metrics in business language. Mark sensitive fields.</p></div>
+        <div class="feat"><h3>Rules and policies</h3><p>Topic allow and deny lists, disclaimers, tone, action permissions, escalation.</p></div>
+        <div class="feat"><h3>Conversation review</h3><p>Search transcripts, see which tools ran and what data was accessed, and flag answers.</p></div>
+        <div class="feat"><h3>Evaluation suite</h3><p>Test questions with expected answers, re-run automatically after every change.</p></div>
+        <div class="feat"><h3>Analytics</h3><p>Top questions, resolution and handoff rates, satisfaction, estimated cost saved.</p></div>
+        <div class="feat"><h3>Industry rule packs</h3><p>For example: quote policy wording but never decide coverage, no investment advice, no medical advice.</p></div>
+        <div class="feat"><h3>Roles and SSO</h3><p>Owner, admin, analyst and reviewer roles, with single sign-on for staff.</p></div>
+      </div>
+    </div>
+  </section>
+
+<!--#cta-->
+</main>
+
+<!--#footer-->
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

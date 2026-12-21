@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Integrations | Oqadal</title>
+  <meta name="description" content="Connect Oqadal with a pre-built connector, an OpenAPI or MCP description, or a read-only database. Embed the widget with a few lines of code." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230B4F43'/%3E%3Ccircle cx='15' cy='15' r='7' fill='none' stroke='%23F2B544' stroke-width='3'/%3E%3Cpath d='M19 19l5 5' stroke='%23F2B544' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/src/styles.css" />
+</head>
+<body>
+<!--#nav-->
+
+<main>
+  <section class="page-hero">
+    <div class="wrap">
+      <div class="crumbs"><a href="/">Home</a> / Integrations</div>
+      <h1>Set it up with configuration, not a build.</h1>
+      <p class="lede">The core engine is the same for every business. Only the way it reaches your data changes. Use any of the three modes, or combine them.</p>
+      <div class="hero-ctas"><a data-launch href="/contact/" class="btn btn-primary">Book a demo</a><a href="/pricing/" class="btn btn-ghost">See pricing</a></div>
+    </div>
+  </section>
+
+  <section id="integrate">
+    <div class="wrap">
+      <div class="modes">
+        <div class="mode reveal"><span class="effort">Minutes to hours</span><h3>Pre-built connector</h3><p>Pick a supported system like Stripe or Shopify, authorise access and map the customer ID.</p><div class="best">Best for businesses on common SaaS platforms</div></div>
+        <div class="mode reveal"><span class="effort">Hours to days</span><h3>API description</h3><p>Upload an OpenAPI spec or point to an MCP server. Oqadal reads your endpoints, and you mark each one as read or action and set its risk level.</p><div class="best">Best for businesses with their own APIs</div></div>
+        <div class="mode reveal"><span class="effort">Days</span><h3>Database or warehouse</h3><p>Provide a read-only replica or warehouse view. Define the user key and a plain-language description of your data.</p><div class="best">Best for data in Postgres, MySQL and similar</div></div>
+      </div>
+
+      <div class="code-grid">
+        <div class="code reveal">
+          <div class="code-tabs" role="tablist" aria-label="Code samples">
+            <button class="code-tab" role="tab" aria-selected="true" data-code="embed">Embed the widget</button>
+            <button class="code-tab" role="tab" aria-selected="false" data-code="token">Issue the user token</button>
+          </div>
+<pre id="code-embed"><span class="tok-k">&lt;script</span> <span class="tok-p">src=</span><span class="tok-s">"https://cdn.oqadal.com/widget.js"</span><span class="tok-k">&gt;&lt;/script&gt;</span>
+<span class="tok-k">&lt;script&gt;</span>
+Oqadal.<span class="tok-k">init</span>({
+  workspace: <span class="tok-s">"acme-shop"</span>,
+  <span class="tok-c">// short-lived token signed by your backend</span>
+  userToken: <span class="tok-k">await</span> fetch(<span class="tok-s">"/api/agent-token"</span>).then(r =&gt; r.text()),
+  theme: { primary: <span class="tok-s">"#14532D"</span>, name: <span class="tok-s">"Acme Assistant"</span> },
+  locale: <span class="tok-s">"en-CA"</span>
+});
+<span class="tok-k">&lt;/script&gt;</span></pre>
+<pre id="code-token" hidden><span class="tok-c">// Node.js: called only for logged-in users</span>
+app.<span class="tok-k">get</span>(<span class="tok-s">"/api/agent-token"</span>, requireLogin, (req, res) =&gt; {
+<span class="tok-k">const</span> token = jwt.sign(
+  { sub: req.user.customerId, tenant: <span class="tok-s">"acme-shop"</span>,
+    scope: <span class="tok-s">"read actions:low"</span> },
+  PRIVATE_KEY,
+  { algorithm: <span class="tok-s">"RS256"</span>, expiresIn: <span class="tok-s">"15m"</span>,
+    audience: <span class="tok-s">"oqadal"</span> }
+);
+res.send(token);
+});</pre>
+        </div>
+        <div>
+          <h3 style="font-family: var(--serif); font-size: 24px; margin-bottom: 20px;">From sign-up to live</h3>
+          <ol class="onboard">
+            <li><span><b>Pick an industry template.</b> It pre-fills rules, example questions and suggested connectors.</span></li>
+            <li><span><b>Connect your data</b> using one or more of the three modes.</span></li>
+            <li><span><b>Map identity:</b> which field in each source matches the customer in the login token.</span></li>
+            <li><span><b>Name your data in plain language:</b> rename fields and define metrics like “spend” or “usage”.</span></li>
+            <li><span><b>Set rules:</b> topics, disclaimers, enabled actions, risk levels, escalation path.</span></li>
+            <li><span><b>Brand it:</b> colours, logo, name, greeting, languages.</span></li>
+            <li><span><b>Test in the sandbox</b> against a built-in set of evaluation questions.</span></li>
+            <li><span><b>Go live</b> to a small share of customers, then expand.</span></li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="connectors" id="connectors"></div>
+      <div class="legend"><span><i></i>Available at launch</span><span><i class="d"></i>On the roadmap</span></div>
+    </div>
+  </section>
+
+<!--#cta-->
+</main>
+
+<!--#footer-->
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

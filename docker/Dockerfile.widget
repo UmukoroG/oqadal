@@ -1,0 +1,19 @@
+# Widget Dev Server Dockerfile
+FROM node:20-alpine
+
+WORKDIR /app
+
+# Install dependencies
+COPY package.json package-lock.json* ./
+COPY packages/widget/package.json ./packages/widget/
+
+RUN npm install
+
+# Copy source
+COPY packages/widget ./packages/widget
+COPY tsconfig.base.json ./
+
+WORKDIR /app/packages/widget
+
+EXPOSE 3002
+CMD ["npm", "run", "dev"]

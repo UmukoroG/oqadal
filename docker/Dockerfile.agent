@@ -1,0 +1,26 @@
+# Python Agent Runtime Dockerfile
+FROM python:3.11-slim
+
+WORKDIR /app
+
+# Install system dependencies
+RUN apt-get update && apt-get install -y \
+    build-essential \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install Python dependencies
+COPY packages/agent/requirements.txt ./packages/agent/
+RUN pip install --no-cache-dir -r packages/agent/requirements.txt
+
+# Copy source
+COPY packages/agent ./packages/agent
+COPY mock-data ./mock-data
+
+# Set Python path
+ENV PYTHONPATH=/app/packages/agent
+
+WORKDIR /app/packages/agent
+
+# Run
+EXPOSE 8000
+CMD ["python", "-m", "uvicorn", "agent.main:app", "--host", "0.0.0.0", "--port", "8000"]

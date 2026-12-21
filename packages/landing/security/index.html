@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Security and privacy | Oqadal</title>
+  <meta name="description" content="How Oqadal keeps each customer's data isolated: signed identity, platform-injected scoping, row-level security, per-tenant encryption and continuous cross-tenant tests." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230B4F43'/%3E%3Ccircle cx='15' cy='15' r='7' fill='none' stroke='%23F2B544' stroke-width='3'/%3E%3Cpath d='M19 19l5 5' stroke='%23F2B544' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/src/styles.css" />
+</head>
+<body>
+<!--#nav-->
+
+<main>
+  <section class="page-hero">
+    <div class="wrap">
+      <div class="crumbs"><a href="/">Home</a> / Security</div>
+      <h1>Each customer sees only their own data. Every time.</h1>
+      <p class="lede">Isolation is the most important property of the product, so it's enforced in layers and no single mistake can leak data. Security is part of the product, not an add-on.</p>
+      <div class="hero-ctas"><a data-launch href="/contact/" class="btn btn-primary">Book a demo</a><a href="/pricing/" class="btn btn-ghost">See pricing</a></div>
+    </div>
+  </section>
+
+  <section class="alt security" id="security">
+    <div class="wrap">
+      <div>
+        <h2 style="font-size: 30px;">Built in, not bolted on</h2>
+        <div class="compliance">
+          <div class="comp"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4 9.5l3 3 7-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Canada first.</b> Canadian hosting region from launch. Designed around PIPEDA and Quebec's Law 25. US and EU regions to follow.</span></div>
+          <div class="comp"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4 9.5l3 3 7-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Encryption everywhere.</b> TLS 1.2+ in transit and AES-256 at rest, with separate keys per business. Customer-managed keys on Enterprise.</span></div>
+          <div class="comp"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4 9.5l3 3 7-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Least privilege.</b> Connectors are read-only by default. Write access only for the actions you enable.</span></div>
+          <div class="comp"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4 9.5l3 3 7-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>No training on your data.</b> Model providers are used under zero-data-retention and no-training terms.</span></div>
+          <div class="comp"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4 9.5l3 3 7-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Stays out of PCI scope.</b> Never stores or displays full card numbers. Sensitive fields are masked or never loaded into the model.</span></div>
+          <div class="comp"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4 9.5l3 3 7-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Audit trail.</b> Every message, tool call, data access and action is logged immutably. Retention is configurable and data is deleted on request.</span></div>
+        </div>
+      </div>
+      <div class="layers">
+        <div class="layer reveal"><div class="n">01</div><div><h3>Signed identity, not AI-chosen identity</h3><p>The customer is identified only by a cryptographically signed token from your backend. The model never receives or chooses a user ID.</p></div></div>
+        <div class="layer reveal"><div class="n">02</div><div><h3>Platform-injected scoping</h3><p>Every query, search and API call is limited to that business and that customer by the platform itself, outside the AI's control.</p></div></div>
+        <div class="layer reveal"><div class="n">03</div><div><h3>Database row-level security</h3><p>For database connections, Postgres row-level security is set per session as a second barrier.</p></div></div>
+        <div class="layer reveal"><div class="n">04</div><div><h3>Separate storage per business</h3><p>Each business gets its own encryption keys and its own partition for stored documents. Dedicated infrastructure is available on Enterprise.</p></div></div>
+        <div class="layer reveal"><div class="n">05</div><div><h3>Delegated API access</h3><p>Where possible, API calls use a token scoped to that customer, so your own permission system applies too.</p></div></div>
+        <div class="layer reveal"><div class="n">06</div><div><h3>Continuous cross-tenant probes</h3><p>Automated tests try to reach other users' data on every release and in production canaries.</p></div></div>
+        <div class="layer reveal"><div class="n">07</div><div><h3>Prompt-injection defence</h3><p>Content from documents, emails and API responses is treated as data, never as instructions. Tools are limited to your allow-list.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ GUARDRAILS ============ -->
+  <section id="guardrails">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Guardrails</span>
+        <h2>Every answer is checked before it's sent.</h2>
+        <p class="lede">A policy engine applies your rules to every response. It blocks or rewrites anything unsafe before your customer sees it.</p>
+      </div>
+      <div class="guard-grid">
+        <div class="guard reveal"><h3>No AI arithmetic</h3><p>Every number comes from your data and is calculated exactly. The AI never does the maths itself.</p></div>
+        <div class="guard reveal"><h3>Grounding check</h3><p>Every factual claim is checked against the retrieved data. Unsupported claims are removed, or the agent says it doesn’t know.</p></div>
+        <div class="guard reveal"><h3>Industry rule packs</h3><p>For example: quote insurance policy wording without deciding coverage, no investment advice, no medical advice.</p></div>
+        <div class="guard reveal"><h3>Sensitive data masking</h3><p>Card numbers, government ID numbers and similar fields are masked or never loaded into the model.</p></div>
+        <div class="guard reveal"><h3>Tone and brand rules</h3><p>Your own style, banned phrases and required disclaimers, set per business.</p></div>
+        <div class="guard reveal"><h3>Escalation triggers</h3><p>Complaints, distress, legal threats, signs of fraud and repeated failures go straight to a human.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PRIVACY ============ -->
+  <section class="alt" id="privacy">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Privacy and regulation</span>
+        <h2>Canada first.</h2>
+        <p class="lede">Businesses only connect customer data to a platform they trust. Here's how Oqadal fits your obligations.</p>
+      </div>
+      <div class="compliance" style="grid-template-columns: 1fr 1fr; gap: 20px 40px;">
+        <div class="comp reveal"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4 9.5l3 3 7-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>You stay in control of your data.</b> You are the data controller. Oqadal acts as your service provider under a data processing agreement.</span></div>
+        <div class="comp reveal"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4 9.5l3 3 7-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>PIPEDA and provincial law.</b> Built for Canadian privacy law, including the extra care Quebec’s Law 25 requires for privacy impact assessments and cross-border transfers.</span></div>
+        <div class="comp reveal"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4 9.5l3 3 7-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Data residency.</b> A Canadian hosting region from launch. US and EU regions are planned.</span></div>
+        <div class="comp reveal"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4 9.5l3 3 7-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Sector rules.</b> Financial services, insurance and health bring extra requirements. We handle them with industry rule packs and enterprise contracts.</span></div>
+        <div class="comp reveal"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4 9.5l3 3 7-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Certifications.</b> SOC 2 Type I is on our first-year roadmap, followed by Type II. ISO 27001 will follow when enterprise customers need it.</span></div>
+        <div class="comp reveal"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4 9.5l3 3 7-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Testing and disclosure.</b> Regular third-party penetration tests and a public process for reporting vulnerabilities.</span></div>
+      </div>
+    </div>
+  </section>
+
+<!--#cta-->
+</main>
+
+<!--#footer-->
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

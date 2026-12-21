@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Oqadal Widget Demo</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #f5f5f5;
+      min-height: 100vh;
+      padding: 40px;
+    }
+    .demo-container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    h1 {
+      margin-bottom: 20px;
+      color: #1a1a1a;
+    }
+    .demo-card {
+      background: white;
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 24px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+    .demo-card h2 {
+      margin-bottom: 16px;
+      font-size: 18px;
+    }
+    .demo-card p {
+      color: #666;
+      margin-bottom: 12px;
+    }
+    .demo-card ul {
+      margin-left: 20px;
+      color: #666;
+    }
+    .demo-card li {
+      margin-bottom: 4px;
+    }
+    code {
+      background: #f0f0f0;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 14px;
+    }
+    .btn {
+      display: inline-block;
+      padding: 10px 20px;
+      background: #1F4E79;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      cursor: pointer;
+      margin-right: 8px;
+    }
+    .btn:hover {
+      background: #163a5a;
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-container">
+    <h1>Oqadal Widget Demo</h1>
+
+    <div class="demo-card">
+      <h2>About This Demo</h2>
+      <p>
+        This page demonstrates the AccountAgent chat widget. Click the chat button in the
+        bottom-right corner to start a conversation.
+      </p>
+      <p>
+        In a real integration, the widget would connect to your API server and answer
+        questions about the user's account data.
+      </p>
+    </div>
+
+    <div class="demo-card">
+      <h2>Try These Questions</h2>
+      <ul>
+        <li>"How much did I spend on Uber this year?"</li>
+        <li>"Where is my order #12345?"</li>
+        <li>"When is my next payment due?"</li>
+        <li>"What's my current balance?"</li>
+        <li>"Show my last 5 transactions"</li>
+      </ul>
+    </div>
+
+    <div class="demo-card">
+      <h2>Widget Controls</h2>
+      <button class="btn" onclick="AccountAgent.open()">Open Widget</button>
+      <button class="btn" onclick="AccountAgent.close()">Close Widget</button>
+    </div>
+
+    <div class="demo-card">
+      <h2>Integration</h2>
+      <p>To embed this widget on your site:</p>
+      <pre><code>&lt;script src="https://cdn.accountagent.io/widget.js"&gt;&lt;/script&gt;
+&lt;script&gt;
+  AccountAgent.init({
+    workspace: "your-workspace",
+    userToken: "jwt-token-from-your-backend"
+  });
+&lt;/script&gt;</code></pre>
+    </div>
+  </div>
+
+  <!-- Demo token for testing -->
+  <script>
+    window.AccountAgentConfig = {
+      workspace: "demo-shop",
+      userToken: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0ZW5hbnRfaWQiOiI1NTBlODQwMC1lMjliLTQxZDQtYTcxNi00NDY2NTU0NDAwMDAiLCJ1c2VyX2lkIjoiZGVtby11c2VyLTEiLCJpYXQiOjE3MDAwMDAwMDAsImV4cCI6MTgwMDAwMDAwMH0.demo",
+      apiUrl: "http://localhost:3000",
+      theme: {
+        primaryColor: "#1F4E79",
+        name: "Demo Assistant"
+      },
+      greeting: "Hi! I can help you with your orders, payments, and account questions.",
+      suggestedQuestions: [
+        "Where is my order?",
+        "How much did I spend this month?",
+        "When is my next payment due?"
+      ]
+    };
+  </script>
+  <script type="module" src="/src/index.ts"></script>
+</body>
+</html>

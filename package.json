@@ -1,0 +1,40 @@
+{
+  "name": "oqadal",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Oqadal - AI agent that answers customers' account questions with strict data isolation and cited answers",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev:api\" \"npm run dev:widget\" \"npm run dev:console\"",
+    "dev:api": "npm run dev -w @oqadal/api",
+    "dev:widget": "npm run dev -w @oqadal/widget",
+    "dev:console": "npm run dev -w @oqadal/console",
+    "dev:landing": "npm run dev -w @oqadal/landing",
+    "build": "npm run build --workspaces",
+    "lint": "eslint packages/*/src --ext .ts,.tsx",
+    "lint:fix": "eslint packages/*/src --ext .ts,.tsx --fix",
+    "format": "prettier --write \"packages/*/src/**/*.{ts,tsx,json,css}\"",
+    "test": "npm run test --workspaces --if-present",
+    "db:migrate": "node scripts/migrate.js",
+    "db:seed": "node scripts/seed.js",
+    "docker:up": "docker-compose up -d",
+    "docker:down": "docker-compose down"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "@typescript-eslint/eslint-plugin": "^6.13.0",
+    "@typescript-eslint/parser": "^6.13.0",
+    "concurrently": "^8.2.2",
+    "eslint": "^8.54.0",
+    "eslint-config-prettier": "^9.0.0",
+    "eslint-plugin-react": "^7.33.2",
+    "eslint-plugin-react-hooks": "^4.6.0",
+    "prettier": "^3.1.0",
+    "typescript": "^5.3.2"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

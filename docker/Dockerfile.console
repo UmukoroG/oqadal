@@ -1,0 +1,25 @@
+# Admin Console Dockerfile
+FROM node:20-alpine
+
+WORKDIR /app
+
+# Install dependencies
+COPY package.json package-lock.json* ./
+COPY packages/console/package.json ./packages/console/
+
+RUN npm install
+
+# Copy source
+COPY packages/console ./packages/console
+COPY tsconfig.base.json ./
+
+WORKDIR /app/packages/console
+
+# Build for production
+RUN npm run build
+
+# Use lightweight server for production
+FROM nginx:alpine AS production
+COPY --from=0 /app/packages/console/dist /usr/share/nginx/html
+EXPOSE 80
+CMD ["nginx", "-g", "daemon off;"]

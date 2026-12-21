@@ -1,0 +1,93 @@
+version: '3.8'
+
+services:
+  # PostgreSQL with pgvector
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: accountagent-db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: accountagent
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Node.js API Server
+  api:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.api
+    container_name: accountagent-api
+    environment:
+      NODE_ENV: development
+      PORT: 3000
+      DATABASE_URL: postgresql://postgres:postgres@postgres:5432/accountagent
+      AGENT_URL: http://agent:8000
+      JWT_SECRET: dev-secret-change-me-in-production
+      CORS_ORIGINS: http://localhost:3001,http://localhost:3002
+    ports:
+      - "3000:3000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - ../packages/api/src:/app/packages/api/src
+    command: npm run dev:api
+
+  # Python Agent Runtime
+  agent:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.agent
+    container_name: accountagent-agent
+    environment:
+      DATABASE_URL: postgresql://postgres:postgres@postgres:5432/accountagent
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      DEBUG: "true"
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - ../packages/agent:/app/packages/agent
+      - ../mock-data:/app/mock-data
+    command: python -m uvicorn agent.main:app --host 0.0.0.0 --port 8000 --reload
+
+  # Admin Console (dev server)
+  console:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.console
+    container_name: accountagent-console
+    environment:
+      VITE_API_URL: http://localhost:3000
+    ports:
+      - "3001:3001"
+    depends_on:
+      - api
+    volumes:
+      - ../packages/console/src:/app/packages/console/src
+    command: npm run dev:console
+
+  # Widget dev server
+  widget:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.widget
+    container_name: accountagent-widget
+    ports:
+      - "3002:3002"
+    volumes:
+      - ../packages/widget/src:/app/packages/widget/src
+    command: npm run dev:widget
+
+volumes:
+  postgres_data:
