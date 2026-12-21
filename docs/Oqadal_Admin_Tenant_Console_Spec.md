@@ -1,4 +1,4 @@
-# Prairiestack — Oqadal: Admin & Tenant Console Design Specification
+# Oqadal: Admin & Tenant Console Design Specification
 **Product:** Oqadal (User-Scoped AI Account Agent Infrastructure)  
 **Module:** Tenant Workspace Console & Platform Super-Admin Console  
 **Version:** 1.0  
@@ -10,7 +10,7 @@
 Oqadal operates with two distinct, strictly isolated control planes built on a shared Next.js + TypeScript design system:
 
 1. **Tenant Workspace Console (`app.oqadal.com/w/[workspaceSlug]`):** Used by client businesses (Head of Support, Product Managers, Engineers, Compliance Officers) to configure connectors, edit the semantic layer, set guardrails, brand the embeddable widget, test in a sandbox, and review audit logs.
-2. **Prairiestack Platform Super-Admin Console (`admin.oqadal.com`):** Used internally by Prairiestack operators to provision tenants, enforce regional data residency (`ca-central-1` vs. `us-east-1`), manage connector templates, monitor cross-tenant isolation probes, track LLM unit economics, and control feature flags.
+2. **Oqadal Platform Super-Admin Console (`admin.oqadal.com`):** Used internally by Oqadal operators to provision tenants, enforce regional data residency (`ca-central-1` vs. `us-east-1`), manage connector templates, monitor cross-tenant isolation probes, track LLM unit economics, and control feature flags.
 
 ### Core UX & Engineering Principles
 * **Zero Cross-Tenant Leakage by Design:** Tenant console APIs require an active workspace session bound to `tenant_id` and Postgres Row-Level Security (RLS). Super-Admin impersonation is read-only by default, requires a written support ticket reason, and writes to an immutable audit ledger.
@@ -138,7 +138,7 @@ Consistent with Oqadal's high-trust financial infrastructure aesthetic:
 
 ## 4. Platform Super-Admin Console (`admin.oqadal.com`)
 
-Built strictly for Prairiestack internal operations, security engineering, and enterprise onboarding.
+Built strictly for Oqadal internal operations, security engineering, and enterprise onboarding.
 
 ### 4.1 Tenant Directory & Provisioning (`/tenants`)
 * **Tenant Table:** Searchable list of all organizations with Plan Tier, Hosting Region (`ca-central-1` / `us-east-1`), Active End Users (30d), Resolution Rate, LLM Spend (30d), and Health Status.
@@ -150,7 +150,7 @@ Built strictly for Prairiestack internal operations, security engineering, and e
 ### 4.2 Security, Isolation Probes & Compliance Monitor (`/security`)
 * **Cross-Tenant Isolation Canary Dashboard:** Live status of automated hourly penetration probes that attempt to query Tenant A's `user_id` using Tenant B's JWT or prompt-injection payloads. Any non-zero failure triggers an immediate PagerDuty/Slack alert and circuit-breaker lockout.
 * **Data Residency & Key Audit:** Verifies regional storage compliance (PIPEDA / Quebec Law 25) and tracks customer-managed encryption key (CMEK) rotations.
-* **Super-Admin Access Audit Log:** Immutable log of every internal Prairiestack staff login, tenant configuration inspection, or support action.
+* **Super-Admin Access Audit Log:** Immutable log of every internal Oqadal staff login, tenant configuration inspection, or support action.
 
 ### 4.3 Model Router & Unit Economics (`/models-billing`)
 * **Model-Agnostic Routing Matrix:** Configure which LLM providers (Anthropic, OpenAI, Azure OpenAI Canada, local/hosted open-weights) handle *Intent Planning*, *Answer Synthesis*, and *Guardrail Verification* globally or per-tenant.
@@ -181,7 +181,7 @@ POST   /api/v1/workspaces/:slug/evaluations/run
 POST   /api/v1/workspaces/:slug/publish
 GET    /api/v1/workspaces/:slug/conversations/:id/trace
 
-# Super-Admin Console APIs (Restricted to internal Prairiestack SSO + MFA)
+# Super-Admin Console APIs (Restricted to internal Oqadal SSO + MFA)
 GET    /api/v1/superadmin/tenants
 POST   /api/v1/superadmin/tenants/provision
 GET    /api/v1/superadmin/security/canary-status

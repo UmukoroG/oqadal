@@ -51,7 +51,7 @@ export function Policies() {
       <PageHead title="Guardrails, industry rules & handoff" description="Compliance boundaries the agent can’t cross, and when it hands over to your team." />
       <DemoBanner />
       <div className="stack">
-        <Card title="Industry rule pack" description="Non-negotiable constraints added to every conversation. Prairiestack maintains and versions these packs.">
+        <Card title="Industry rule pack" description="Non-negotiable constraints added to every conversation. Oqadal maintains and versions these packs.">
           <div className="pack-grid" role="radiogroup" aria-label="Industry rule pack">
             {packs.map((k) => (
               <button key={k.id} role="radio" aria-checked={p.pack === k.id} className="option pack" aria-pressed={p.pack === k.id} disabled={ro}

@@ -6,7 +6,7 @@ import { defineConfig } from "vite";
 const root = dirname(fileURLToPath(import.meta.url));
 
 // One entry per page. Each page lives in its own folder so URLs read /security/, /pricing/ ...
-const pages = ["", "how-it-works", "security", "integrations", "roi", "pricing", "contact"];
+const pages = ["", "how-it-works", "security", "integrations", "roi", "pricing", "about", "contact"];
 
 const partial = (name) => readFileSync(resolve(root, "partials", `${name}.html`), "utf8");
 

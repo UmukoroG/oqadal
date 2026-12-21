@@ -1,4 +1,4 @@
-// Demo data for the Prairiestack super-admin console.
+// Demo data for the Oqadal super-admin console.
 
 export type Region = 'ca-central-1' | 'us-east-1';
 export interface Tenant {

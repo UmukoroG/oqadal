@@ -1,11 +1,10 @@
-# Prairiestack — Oqadal (AccountAgent)
+# Oqadal (AccountAgent)
 **An AI agent for your customers and businesses**  
 *Product, architecture and business documentation*
 
 Lets every end user ask questions about their own account in plain language, and get accurate, cited answers, without calling customer service.
 
 * **Brand / Product Name:** Oqadal *(formerly working name "AccountAgent")*
-* **Parent Company:** Prairiestack
 * **Author:** Godbless Umukoro
 * **Version:** 1.0
 * **Date:** December 2026

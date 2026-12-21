@@ -5,7 +5,7 @@ import { Security } from './pages/Security';
 import { ModelsBilling } from './pages/ModelsBilling';
 import { Catalog } from './pages/Catalog';
 
-// Prairiestack Platform Super-Admin Console: admin.oqadal.com (served at /admin/ in dev).
+// Oqadal Platform Super-Admin Console: admin.oqadal.com (served at /admin/ in dev).
 export function AdminApp() {
   return (
     <Routes>

@@ -74,7 +74,7 @@ function WorkspaceSwitcher() {
             </button>
           ))}
           <hr />
-          <button role="menuitem" disabled title="Workspaces are provisioned by Prairiestack"><Icon name="plus" size={14} /> New workspace</button>
+          <button role="menuitem" disabled title="Workspaces are provisioned by the Oqadal team"><Icon name="plus" size={14} /> New workspace</button>
         </div>
       )}
     </div>

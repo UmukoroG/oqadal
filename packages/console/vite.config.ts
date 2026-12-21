@@ -4,7 +4,7 @@ import react from '@vitejs/plugin-react';
 
 // Two separate apps share one design system:
 //   /            -> Tenant Workspace Console   (index.html)
-//   /admin/      -> Prairiestack Super-Admin  (admin/index.html)
+//   /admin/      -> Oqadal Super-Admin       (admin/index.html)
 // They build to separate bundles so internal tooling never ships to tenants.
 // In production they are deployed to app.oqadal.com and admin.oqadal.com.
 function adminSpaFallback(): Plugin {

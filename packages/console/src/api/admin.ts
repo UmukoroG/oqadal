@@ -1,4 +1,4 @@
-// Super-Admin Console API (spec §5.2). Restricted to internal Prairiestack SSO + MFA.
+// Super-Admin Console API (spec §5.2). Restricted to internal Oqadal SSO + MFA.
 import { call } from './client';
 import * as m from '../data/mock-admin';
 

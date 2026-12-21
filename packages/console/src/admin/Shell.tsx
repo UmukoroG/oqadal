@@ -15,7 +15,7 @@ export function AdminShell() {
   const current = nav.find((n) => pathname.startsWith(`/${n.path}`));
   return (
     <div className="theme-admin" style={{ minHeight: '100%', display: 'flex', flexDirection: 'column' }}>
-      <div className="internal-bar" role="note">Prairiestack internal · Every action here is written to the immutable staff access ledger</div>
+      <div className="internal-bar" role="note">Oqadal internal · Every action here is written to the immutable staff access ledger</div>
       <div className={`app ${collapsed ? 'collapsed' : ''}`} style={{ flex: 1 }}>
         <aside className="sidebar" aria-label="Super-admin navigation" style={{ top: 0 }}>
           <div className="sidebar__top">
