@@ -1,12 +1,14 @@
 import { useState } from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
-import { Icon, IconName, Logo } from '../ui/icons';
+import { Icon, IconName } from '../ui/icons';
 
+// Navigation per spec §4
 const nav: { path: string; label: string; icon: IconName }[] = [
-  { path: 'tenants', label: 'Tenants', icon: 'building' },
-  { path: 'security', label: 'Security & isolation', icon: 'radar' },
-  { path: 'models-billing', label: 'Models & unit economics', icon: 'cpu' },
-  { path: 'catalog', label: 'Connector & rule library', icon: 'library' },
+  { path: 'tenants', label: 'Tenant Directory', icon: 'building' },
+  { path: 'security', label: 'Security & Isolation Monitor', icon: 'radar' },
+  { path: 'models-billing', label: 'Unit Economics', icon: 'cpu' },
+  { path: 'onboarding', label: 'Enterprise Onboarding Queue', icon: 'users' },
+  { path: 'catalog', label: 'Connector & Rule Library', icon: 'library' },
 ];
 
 export function AdminShell() {
@@ -20,7 +22,7 @@ export function AdminShell() {
         <aside className="sidebar" aria-label="Super-admin navigation" style={{ top: 0 }}>
           <div className="sidebar__top">
             <div className="brandmark">
-              <Logo size={24} dark />
+              <img src="/oqadal.png" alt="Oqadal" width={24} height={24} style={{ borderRadius: 6 }} />
               <span className="hide-collapsed">Oqadal <span className="internal-tag">Admin</span></span>
               <button className="btn btn--ghost btn--icon btn--sm collapse-btn hide-collapsed" style={{ color: '#A8A29E' }} onClick={() => setCollapsed(true)} aria-label="Collapse sidebar"><Icon name="sidebar" size={15} /></button>
             </div>

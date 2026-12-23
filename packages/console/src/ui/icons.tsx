@@ -75,12 +75,3 @@ export function Icon({ name, size = 16, className, title }: { name: IconName; si
   );
 }
 
-export function Logo({ size = 28, dark = false }: { size?: number; dark?: boolean }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden="true">
-      <rect width="32" height="32" rx="8" fill={dark ? '#292524' : '#14532D'} />
-      <circle cx="15" cy="15" r="7" fill="none" stroke="#F2B544" strokeWidth="3" />
-      <path d="M19 19l5 5" stroke="#F2B544" strokeWidth="3" strokeLinecap="round" />
-    </svg>
-  );
-}

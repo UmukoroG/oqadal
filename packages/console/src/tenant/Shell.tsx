@@ -1,31 +1,25 @@
 import { createContext, useContext, useEffect, useRef, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
-import { Icon, IconName, Logo } from '../ui/icons';
-import { Meter } from '../ui/kit';
+import { Icon, IconName } from '../ui/icons';
+import { Meter, TrustStrip } from '../ui/kit';
 import { useWorkspace } from './workspace';
 import { TestAgentDrawer } from './TestAgentDrawer';
 import { PublishModal } from './PublishModal';
 import type { Role } from '../data/tenant-types';
 
-export const sections: { group: string; items: { path: string; label: string; icon: IconName }[] }[] = [
-  { group: 'Monitor', items: [
-    { path: 'overview', label: 'Overview', icon: 'overview' },
-    { path: 'conversations', label: 'Conversations', icon: 'chat' },
-    { path: 'evaluations', label: 'Evaluations', icon: 'flask' },
-  ] },
-  { group: 'Configure', items: [
-    { path: 'connections', label: 'Data connections', icon: 'plug' },
-    { path: 'semantic-layer', label: 'Semantic layer', icon: 'layers' },
-    { path: 'policies', label: 'Guardrails & handoff', icon: 'shield' },
-  ] },
-  { group: 'Deploy', items: [
-    { path: 'deploy', label: 'Widget studio', icon: 'palette' },
-  ] },
-  { group: 'Workspace', items: [
-    { path: 'settings', label: 'Team & billing', icon: 'settings' },
-  ] },
+// Navigation structure per spec §3.1 - flat list matching sidebar
+export const navItems: { path: string; label: string; icon: IconName }[] = [
+  { path: 'overview', label: 'Overview', icon: 'overview' },
+  { path: 'playground', label: 'Playground', icon: 'flask' },
+  { path: 'connections', label: 'Data Sources & Connectors', icon: 'plug' },
+  { path: 'semantic-layer', label: 'Semantic Layer & Identity', icon: 'layers' },
+  { path: 'policies', label: 'Actions & Guardrails', icon: 'shield' },
+  { path: 'conversations', label: 'Conversations & Audit Log', icon: 'chat' },
+  { path: 'evaluations', label: 'Evaluation Suite', icon: 'flask' },
+  { path: 'deploy', label: 'Widget & SDK Setup', icon: 'palette' },
+  { path: 'settings', label: 'Team & Billing', icon: 'settings' },
 ];
-const labelFor = (path: string) => sections.flatMap((s) => s.items).find((i) => i.path === path)?.label ?? path;
+const labelFor = (path: string) => navItems.find((i) => i.path === path)?.label ?? path;
 
 // Lets a page add a final breadcrumb (e.g. Connections > Stripe).
 const CrumbCtx = createContext<(c: string | null) => void>(() => undefined);
@@ -97,7 +91,8 @@ function ProfileMenu() {
         >
           <option>Owner</option>
           <option>Admin</option>
-          <option>Analyst / Reviewer</option>
+          <option>Agent</option>
+          <option>Viewer</option>
         </select>
       </div>
     </div>
@@ -130,7 +125,7 @@ export function Shell() {
         <aside className="sidebar" aria-label="Workspace navigation">
           <div className="sidebar__top">
             <div className="brandmark">
-              <Logo size={24} />
+              <img src="/oqadal.png" alt="Oqadal" width={24} height={24} style={{ borderRadius: 6 }} />
               <span className="hide-collapsed">Oqadal</span>
               <button className="btn btn--ghost btn--icon btn--sm collapse-btn hide-collapsed" onClick={() => setCollapsed(true)} aria-label="Collapse sidebar">
                 <Icon name="sidebar" size={15} />
@@ -145,18 +140,15 @@ export function Shell() {
           </div>
 
           <nav className="sidebar__nav">
-            {sections.map((g) => (
-              <div className="nav-group" key={g.group}>
-                <div className="nav-group__label hide-collapsed">{g.group}</div>
-                {g.items.map((it) => (
-                  <NavLink key={it.path} to={`/w/${slug}/${it.path}`} className="nav-link" title={collapsed ? it.label : undefined}>
-                    <Icon name={it.icon} size={17} />
-                    <span className="hide-collapsed">{it.label}</span>
-                    {it.path === 'conversations' && <span className="count hide-collapsed" title="Flagged conversations">1</span>}
-                  </NavLink>
-                ))}
-              </div>
-            ))}
+            <div className="nav-group">
+              {navItems.map((it) => (
+                <NavLink key={it.path} to={`/w/${slug}/${it.path}`} className="nav-link" title={collapsed ? it.label : undefined}>
+                  <Icon name={it.icon} size={17} />
+                  <span className="hide-collapsed">{it.label}</span>
+                  {it.path === 'conversations' && <span className="count hide-collapsed" title="Flagged conversations">1</span>}
+                </NavLink>
+              ))}
+            </div>
           </nav>
 
           <div className="sidebar__bottom">
@@ -185,10 +177,11 @@ export function Shell() {
                 <span className="current" aria-current="page">{labelFor(section)}</span>
               )}
             </nav>
+            <TrustStrip layers={7} region={workspace?.region ?? 'ca-central-1'} />
             <div className="topbar__actions">
               {env === 'production' && <span className="badge badge--brand">Viewing production</span>}
               <button className="btn" onClick={() => setTestAgentOpen(true)}>
-                <Icon name="play" size={13} /> Test agent <span className="kbd">⌘K</span>
+                <Icon name="play" size={13} /> Test as End User <span className="kbd">⌘K</span>
               </button>
               <button className="btn btn--primary" onClick={() => setPublishOpen(true)}>
                 Publish changes
